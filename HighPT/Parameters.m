@@ -665,9 +665,9 @@ Info$default[Lifetime["Bc"]] := Row[{"HFLAV", Hyperlink["https://hflav-eos.web.c
 
 
 $allowedDecayConstants = {
-	"K",
-	"D","Ds",
-	"B","Bs","Bc"
+	"K+",
+	"D+","Ds",
+	"B+","Bs","Bc"
 };
 
 
