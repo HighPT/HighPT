@@ -691,8 +691,8 @@ DecayConstant["Bs"][Default] := Around[230.3,1.3]*10^-3;
 Info$default[DecayConstant["Bs"]] := Row[{"FLAG 2024 average, Nf = 2+1+1, ", Hyperlink["2411.04268","https://arxiv.org/pdf/2411.04268"]}]
 
 
-DecayConstant["Bc"][Default] := Around[427,6]*10^-3;
-Info$default[DecayConstant["Bc"]] := Row[{"McNeile et al., ", Hyperlink["1207.0994","https://arxiv.org/pdf/1207.0994"]}]
+DecayConstant["Bc"][Default] := Around[434,15]*10^-3;
+Info$default[DecayConstant["Bc"]] := Row[{"Colquhoun et al., ", Hyperlink["1503.05762","https://arxiv.org/pdf/1503.05762"]}]
 
 
 (* ::Subsection:: *)
