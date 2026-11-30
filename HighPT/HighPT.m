@@ -19,7 +19,7 @@ Package["HighPT`"]
 (*Scoping*)
 
 
-(* ::Subsection:: *)
+(* ::Subsection::Closed:: *)
 (*Exported*)
 
 
@@ -41,7 +41,7 @@ PackageExport["$ParallelHighPT"]
 PackageExport["HighPTLogo"]
 
 
-(* ::Subsection:: *)
+(* ::Subsection::Closed:: *)
 (*Internal*)
 
 
@@ -251,7 +251,7 @@ InitializeModel["Mediators", OptionsPattern[]]:= Module[
 	];
 	
 	(* save default masses and widths for BSM mediators *)
-	$defaultMediatorProperties = KeyDrop[mediators {"Photon","ZBoson","WBoson"}];
+	$defaultMediatorProperties = KeyDrop[mediators, {"Photon","ZBoson","WBoson"}];
 	
 	(* print model info *)
 	Print["Initialized mediator mode:"];
@@ -264,7 +264,7 @@ InitializeModel["Mediators", OptionsPattern[]]:= Module[
 $defaultMediatorProperties = <||>
 
 
-(* ::Section:: *)
+(* ::Section::Closed:: *)
 (*Auxiliary functions for defining and using a model*)
 
 
@@ -433,7 +433,7 @@ ModifyMediator[OptionsPattern[]]:=Module[
 ];
 
 
-(* ::Subsection:: *)
+(* ::Subsection::Closed:: *)
 (*DefineSM*)
 
 
@@ -459,7 +459,7 @@ DefineSM[eft_]:= Module[
 ];
 
 
-(* ::Subsection:: *)
+(* ::Subsection::Closed:: *)
 (*ReplaceChannelSums*)
 
 
@@ -580,7 +580,7 @@ ReplacePropagators= {
 };
 
 
-(* ::Section:: *)
+(* ::Section::Closed:: *)
 (*Selecting particular terms*)
 
 

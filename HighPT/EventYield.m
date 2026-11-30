@@ -66,7 +66,7 @@ $IntegralCaching::usage = "$IntegralCaching boolean variable, that determines wh
 $IntegralCaching = False
 
 
-(* ::Section:: *)
+(* ::Section::Closed:: *)
 (*EventYield*)
 
 
@@ -208,7 +208,7 @@ EventYield[proc_String, OptionsPattern[]]:= Module[
 	];
 	
 	(* for clipped limits only take first n bins *)
-	If["Clipped"=!=All,
+	If[OptionValue["Clipped"]=!=All,
 		MyBins = MyBins[[;;OptionValue["Clipped"]]]
 	];
 	
