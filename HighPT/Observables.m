@@ -434,7 +434,7 @@ NPFromTheoryExpression[obs_] := Module[
 	}
 	,
 	If[FreeQ[TheoryExpression[obs],Phi],
-		expr = TheoryExpression[obs],
+		expr = TheoryExpression[obs]/.SubstitutePsi,
 		expr = TheoryExpression[obs]/.PhiPPpl\[Nu]Rep[obs]/.SubstitutePsi/.Around[a_,b_]:>a/._Phi->0
 	];
 	If[MatchQ[SMPrediction$default[obs]["Value"],0],
