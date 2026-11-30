@@ -597,11 +597,11 @@ Width["WBoson"][Default] := Around[2.085,0.042];
 Width["H"][Default] := Around[4.1,10^-6]*10^-3;
 
 
-(* ::Subsection::Closed:: *)
+(* ::Subsection:: *)
 (*Lifetimes*)
 
 
-GeVtos=6.582*10^-25;
+GeVtos=6.58212*10^-25;
 stoGeV=GeVtos^-1;
 
 
@@ -633,8 +633,8 @@ Lifetime["\[Tau]"][Default] := Around[290.3,0.5]*10^-15*stoGeV;
 \[Tau]KL$default = Around[5.116,0.021]*10^-8*stoGeV;*)
 
 
-Lifetime["K+"][Default] := Around[1.2380,0.0020]*10^-8*stoGeV;
-Lifetime["KL"][Default] := Around[5.116,0.021]*10^-8*stoGeV;
+Lifetime["K+"][Default] := Around[1.2379,0.0021]*10^-8*stoGeV;
+Lifetime["KL"][Default] := Around[5.099,0.021]*10^-8*stoGeV;
 
 
 (*\[Tau]B0$default = Around[1.517,0.004]*10^-12*stoGeV;
@@ -647,13 +647,13 @@ Lifetime["D0"][Default] := Around[4.103,0.010]*10^-13*stoGeV;
 Lifetime["Ds"][Default] := Around[5.012,0.022]*10^-13*stoGeV;
 
 
-Lifetime["B0"][Default] := Around[1.517,0.004]*10^-12*stoGeV;
+Lifetime["B0"][Default] := Around[1.5116,0.0031]*10^-12*stoGeV;
 Info$default[Lifetime["B0"]] := Row[{"HFLAV", Hyperlink["https://hflav-eos.web.cern.ch/hflav-eos/osc/PDG_2025/"]}]
 
 Lifetime["B+"][Default] := Around[1.638,0.004]*10^-12*stoGeV;
 Info$default[Lifetime["B+"]] := Row[{"HFLAV", Hyperlink["https://hflav-eos.web.cern.ch/hflav-eos/osc/PDG_2025/"]}]
 
-Lifetime["Bs"][Default] := Around[1.516,0.006]*10^-12*stoGeV;
+Lifetime["Bs"][Default] := Around[1.515,0.006]*10^-12*stoGeV;
 Info$default[Lifetime["Bs"]] := Row[{"HFLAV", Hyperlink["https://hflav-eos.web.cern.ch/hflav-eos/osc/PDG_2025/"]}]
 
 Lifetime["Bc"][Default] := Around[0.510,0.009]*10^-12*stoGeV;
@@ -665,26 +665,28 @@ Info$default[Lifetime["Bc"]] := Row[{"HFLAV", Hyperlink["https://hflav-eos.web.c
 
 
 $allowedDecayConstants = {
-	"K+",
+	"K+/\[Pi]+",
 	"D+","Ds",
 	"B+","Bs","Bc"
 };
 
 
-DecayConstant["K"][Default] := Around[0.1557,0.0003];
-Info$default[DecayConstant["K"]] := Row[{"FLAG 2024 average, Nf = 2+1+1, ", Hyperlink["2411.04268","https://arxiv.org/pdf/2411.04268"]}]
+DecayConstant["K+/\[Pi]+"][Default] := Around[1.1978,0.0022];
+Info$default[DecayConstant["K+/\[Pi]+"]] := Row[{"Average in the isospin-limit ratio, Nf = 2+1+1, ", Hyperlink["2208.11707","https://arxiv.org/pdf/2208.11707"]}]
+(*DecayConstant["K+"][Default] := Around[0.1557,0.0003];
+Info$default[DecayConstant["K"]] := Row[{"FLAG 2024 average, Nf = 2+1+1, ", Hyperlink["2411.04268","https://arxiv.org/pdf/2411.04268"]}]*)
 
 
-DecayConstant["D"][Default] := Around[212.0,0.7]*10^-3;
-Info$default[DecayConstant["D"]] := Row[{"FLAG 2024 average, Nf = 2+1+1, ", Hyperlink["2411.04268","https://arxiv.org/pdf/2411.04268"]}]
+DecayConstant["D+"][Default] := Around[212.0,0.7]*10^-3;
+Info$default[DecayConstant["D+"]] := Row[{"FLAG 2024 average, Nf = 2+1+1, ", Hyperlink["2411.04268","https://arxiv.org/pdf/2411.04268"]}]
 
 
 DecayConstant["Ds"][Default] := Around[249.9,0.5]*10^-3;
 Info$default[DecayConstant["Ds"]] := Row[{"FLAG 2024 average, Nf = 2+1+1, ", Hyperlink["2411.04268","https://arxiv.org/pdf/2411.04268"]}]
 
 
-DecayConstant["B"][Default] := Around[190.0,1.3]*10^-3;
-Info$default[DecayConstant["B"]] := Row[{"FLAG 2024 average, Nf = 2+1+1, ", Hyperlink["2411.04268","https://arxiv.org/pdf/2411.04268"]}]
+DecayConstant["B+"][Default] := Around[190.0,1.3]*10^-3;
+Info$default[DecayConstant["B+"]] := Row[{"FLAG 2024 average, Nf = 2+1+1, ", Hyperlink["2411.04268","https://arxiv.org/pdf/2411.04268"]}]
 
 
 DecayConstant["Bs"][Default] := Around[230.3,1.3]*10^-3;
