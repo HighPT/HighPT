@@ -148,42 +148,55 @@ BrPtol\[Nu][P_,(*u*)i_,(*d*)j_,(*l*)k_] := Lifetime[P]/(64 \[Pi]) DecayConstant[
 ObservableList["s,d->u"] = {}
 
 
-(* ::Subsubsection:: *)
-(*\[Pi] -> \[Mu]\[Nu]  -- TODO*)
+(* ::Subsection:: *)
+(*Leptonic*)
 
 
 (* ::Subsubsection:: *)
-(*K -> \[Mu]\[Nu]  -- TODO*)
+(*\[Pi] -> \[Mu]\[Nu]  - TO DO*)
 
 
 (* ::Subsubsection:: *)
-(*K -> \[Mu]\[Nu]/\[Pi]->\[Mu]\[Nu] -- TODO*)
+(*K -> \[Mu]\[Nu]  - TO DO*)
 
 
 (* ::Subsubsection:: *)
-(*K -> \[Mu]\[Nu]/K->e\[Nu] -- TODO*)
+(*K -> \[Mu]\[Nu]/\[Pi]->\[Mu]\[Nu]  - TO DO*)
 
 
 (* ::Subsubsection:: *)
-(*\[Tau] -> K\[Nu]/K->\[Mu]\[Nu] -- TODO*)
+(*K -> \[Mu]\[Nu]/K->e\[Nu] - TO DO*)
+
+
+(* ::Subsubsection:: *)
+(*\[Tau] -> K\[Nu]/K->\[Mu]\[Nu] - TO DO*)
+
+
+(* ::Subsection:: *)
+(*Semileptonic*)
 
 
 (* ::Section:: *)
-(*c -> d -- TO CONTINUE*)
+(*c -> d *)
 
 
-ObservableList["c->d"] = {}
+ObservableList["c->d"] = {"D->e\[Nu]","D->\[Mu]\[Nu]","D->\[Tau]\[Nu]"(*,
+						  "RD\[Pi]\[Mu]e"*)}
 
 
-(* ::Subsubsection:: *)
+(* ::Subsection:: *)
+(*Leptonic*)
+
+
+(* ::Subsubsection::Closed:: *)
 (*D -> \[Tau]\[Nu]*)
 
 
 TheoryExpression["D->\[Tau]\[Nu]"] := BrPtol\[Nu]["D+",(*u*)2,(*d*)1,(*l*)3]
 
 
-ExpValue$default["D->\[Tau]\[Nu]"] :={}
-ExpInfo["D->\[Tau]\[Nu]"] := 
+ExpValue$default["D->\[Tau]\[Nu]"] := Around[0.99,Sqrt[0.11^2+0.05^2]]10^-3
+ExpInfo["D->\[Tau]\[Nu]"] := Row[{"PDG", Ref["PDGK"]}]
 
 
 SMPrediction$default["D->\[Tau]\[Nu]"] := SEW Lifetime["D+"] Param["GF"]^2/(8\[Pi]) DecayConstant["D+"]^2 Mass["D+"] Mass["\[Tau]"]^2 (1-Mass["\[Tau]"]^2/Mass["D+"]^2)^2 Abs[Vckm[2,1]]^2 /.SubstituteSM /.GetParameters[Errors->True]
@@ -196,36 +209,36 @@ NPInfo["D->\[Tau]\[Nu]"] := Row[{"Becirevic et al.",Hyperlink["2012.09872","http
 LowScale$default["D->\[Tau]\[Nu]"] := 2 (*GeV*) /.GetParameters[]
 
 
-(* ::Subsubsection:: *)
+(* ::Subsubsection::Closed:: *)
 (*D -> \[Mu]\[Nu]*)
 
 
 TheoryExpression["D->\[Mu]\[Nu]"] := BrPtol\[Nu]["D+",(*u*)2,(*d*)1,(*l*)2]
 
 
-ExpValue$default["D->\[Mu]\[Nu]"] :={}
-ExpInfo["D->\[Mu]\[Nu]"] := 
+ExpValue$default["D->\[Mu]\[Nu]"] := Around[4.02,0.09]10^-4
+ExpInfo["D->\[Mu]\[Nu]"] := Row[{"PDG", Ref["PDGK"]}]
 
 
 SMPrediction$default["D->\[Mu]\[Nu]"] := SEW Lifetime["D+"] Param["GF"]^2/(8\[Pi]) DecayConstant["D+"]^2 Mass["D+"] Mass["\[Mu]"]^2 (1-Mass["\[Mu]"]^2/Mass["D+"]^2)^2 Abs[Vckm[2,1]]^2 /.SubstituteSM /.GetParameters[Errors->True]
 SMInfo["D->\[Mu]\[Nu]"] := Row[{"Rosner et al. ", Hyperlink["1509.02220","https://arxiv.org/abs/1509.02220"]}]
 
 
-NPInfo["D->\[Mu]\[Nu]"] := Row[{"Becirevic et al.",Hyperlink["2012.09872","https://arxiv.org/abs/2012.09872"]}]
+NPInfo["D->\[Mu]\[Nu]"] := Row[{"Becirevic et al.", Hyperlink["2012.09872","https://arxiv.org/abs/2012.09872"]}]
 
 
 LowScale$default["D->\[Mu]\[Nu]"] := 2 (*GeV*) /.GetParameters[]
 
 
-(* ::Subsubsection:: *)
+(* ::Subsubsection::Closed:: *)
 (*D -> e\[Nu]*)
 
 
 TheoryExpression["D->e\[Nu]"] := BrPtol\[Nu]["D+",(*u*)2,(*d*)1,(*l*)1]
 
 
-ExpValue$default["D->e\[Nu]"] :={}
-ExpInfo["D->e\[Nu]"] := 
+ExpValue$default["D->e\[Nu]"] := Around[0,9.7]10^-7 conv90to95CL/2
+ExpInfo["D->e\[Nu]"] := Row[{"BES-III"}, Hyperlink["Chin.Phys.C (2025)","https://doi.org/10.1088/1674-1137/adc11d"]]
 
 
 SMPrediction$default["D->e\[Nu]"] := SEW Lifetime["D+"] Param["GF"]^2/(8\[Pi]) DecayConstant["D+"]^2 Mass["D+"] Mass["e"]^2 (1-Mass["e"]^2/Mass["D+"]^2)^2 Abs[Vckm[2,1]]^2 /.SubstituteSM/.GetParameters[Errors->True]
@@ -238,7 +251,7 @@ NPInfo["D->e\[Nu]"] := Row[{"Becirevic et al.",Hyperlink["2012.09872","https://a
 LowScale$default["D->e\[Nu]"] := 2 (*GeV*) /.GetParameters[]
 
 
-(* ::Subsubsection:: *)
+(* ::Subsubsection::Closed:: *)
 (*RDe\[Mu] = D -> e\[Nu]/D->\[Mu]\[Nu]*)
 
 
@@ -258,7 +271,7 @@ NPInfo["RDe\[Mu]"] := Row[{"Becirevic et al.",Hyperlink["2012.09872","https://ar
 LowScale$default["RDe\[Mu]"] := 2 (*GeV*) 
 
 
-(* ::Subsubsection:: *)
+(* ::Subsubsection::Closed:: *)
 (*RD\[Mu]\[Tau] = D-> \[Mu]\[Nu]/D->\[Tau]\[Nu] *)
 
 
@@ -278,11 +291,28 @@ NPInfo["RD\[Mu]\[Tau]"] := Row[{"Becirevic et al.",Hyperlink["2012.09872","https
 LowScale$default["RD\[Mu]\[Tau]"] := 2 (*GeV*) 
 
 
+(* ::Subsection:: *)
+(*Semileptonic - TO DO*)
+
+
+(* ::Subsubsection:: *)
+(*D -> \[Pi]e\[Nu]*)
+
+
+(* ::Subsubsection:: *)
+(*D -> \[Pi]\[Mu]\[Nu]*)
+
+
 (* ::Section:: *)
 (*c -> s*)
 
 
-ObservableList["c->s"] = {"RDse\[Mu]","RDs\[Mu]\[Tau]","Ds->\[Mu]\[Nu]"}
+ObservableList["c->s"] = {"Ds->e\[Nu]","Ds->\[Mu]\[Nu]","Ds->\[Tau]\[Nu]"(*,
+						  "RDK\[Mu]e"*)}
+
+
+(* ::Subsection:: *)
+(*Leptonic*)
 
 
 (* ::Subsubsection::Closed:: *)
@@ -370,6 +400,27 @@ LowScale$default["RDse\[Mu]"] := 2 (*GeV*)
 
 
 (* ::Subsubsection::Closed:: *)
+(*RDse\[Tau] = Ds-> e\[Nu]/Ds->\[Tau]\[Nu] *)
+
+
+TheoryExpression["RDse\[Tau]"] :=BrPtol\[Nu]["Ds",(*u*)2,(*d*)2,(*l*)1]/BrPtol\[Nu]["Ds",(*u*)2,(*d*)2,(*l*)3]
+
+
+ExpValue$default["RDse\[Tau]"] := ExpValue$default["Ds->e\[Nu]"]/ExpValue$default["Ds->\[Tau]\[Nu]"]
+ExpInfo["RDse\[Tau]"] := Row[{"Belle-II and PDG", Hyperlink["1509.02220","https://arxiv.org/abs/1509.02220"], Ref["PDGK"]}]
+
+
+SMPrediction$default["RDse\[Tau]"] := Mass["e"]^2/Mass["\[Tau]"]^2 (1-Mass["e"]^2/Mass["Ds"]^2)^2/(1-Mass["\[Tau]"]^2/Mass["Ds"]^2)^2 /.GetParameters[Errors->True]
+SMInfo["RDse\[Tau]"] := Row[{"Rosner et al. ", Hyperlink["1509.02220","https://arxiv.org/abs/1509.02220"]}]
+
+
+NPInfo["RDse\[Tau]"] := Row[{"Becirevic et al.",Hyperlink["2012.09872","https://arxiv.org/abs/2012.09872"]}]
+
+
+LowScale$default["RDse\[Tau]"] := 2 (*GeV*) 
+
+
+(* ::Subsubsection::Closed:: *)
 (*RDs\[Mu]\[Tau] = Ds-> \[Mu]\[Nu]/Ds->\[Tau]\[Nu] *)
 
 
@@ -390,23 +441,24 @@ NPInfo["RDs\[Mu]\[Tau]"] := Row[{"Becirevic et al.",Hyperlink["2012.09872","http
 LowScale$default["RDs\[Mu]\[Tau]"] := 2 (*GeV*) 
 
 
+(* ::Subsection:: *)
+(*Semileptonic - TO DO*)
+
+
+(* ::Subsubsection:: *)
+(*D -> Ke\[Nu]*)
+
+
+(* ::Subsubsection:: *)
+(*D -> K\[Mu]\[Nu]*)
+
+
 (* ::Section:: *)
 (*b -> u*)
 
 
-ObservableList["b->u"] = {"RBe\[Mu]","RB\[Mu]\[Tau]","B->\[Tau]\[Nu]"};
-
-
-(* ::Subsection:: *)
-(*Semileptonic*)
-
-
-(* ::Subsubsection:: *)
-(*B -> \[Pi] e\[Nu] (TO DO- but be careful with conflicts with Luighi!)*)
-
-
-(* ::Subsubsection:: *)
-(*B -> \[Pi] \[Mu]\[Nu] (TO DO- but be careful with conflicts with Luighi!)*)
+ObservableList["b->u"] = {"B->e\[Nu]","B\[Rule]\[Mu]\[Nu]","B->\[Tau]\[Nu]"(*,
+						  "RB\[Pi]\[Mu]e","RB\[Pi]\[Tau]l"*)};
 
 
 (* ::Subsection:: *)
@@ -518,6 +570,18 @@ NPInfo["RB\[Mu]\[Tau]"] := Row[{"Becirevic et al.",Hyperlink["2012.09872","https
 LowScale$default["RB\[Mu]\[Tau]"] := Mass["b"]/.GetParameters[]
 
 
+(* ::Subsection:: *)
+(*Semileptonic*)
+
+
+(* ::Subsubsection:: *)
+(*B -> \[Pi] e\[Nu] (TO DO- but be careful with conflicts with Luighi!)*)
+
+
+(* ::Subsubsection:: *)
+(*B -> \[Pi] \[Mu]\[Nu] (TO DO- but be careful with conflicts with Luighi!)*)
+
+
 (* ::Section:: *)
 (*b -> c*)
 
@@ -525,7 +589,75 @@ LowScale$default["RB\[Mu]\[Tau]"] := Mass["b"]/.GetParameters[]
 (* TO BE FIXED: need mc at mb *)
 
 
-ObservableList["b->c"] = {"RBD\[Mu]e" ,"RBD\[Tau]l","Bc->e\[Nu]","Bc->\[Mu]\[Nu]","Bc->\[Tau]\[Nu]"};
+ObservableList["b->c"] = {"Bc->e\[Nu]","Bc->\[Mu]\[Nu]","Bc->\[Tau]\[Nu]",
+						  "RBD\[Mu]e" ,"RBD\[Tau]l"};
+
+
+(* ::Subsection:: *)
+(*Leptonic*)
+
+
+(* ::Subsubsection::Closed:: *)
+(*Bc -> \[Tau]\[Nu]*)
+
+
+TheoryExpression["Bc->\[Tau]\[Nu]"] := BrPtol\[Nu]["Bc",(*u*)2,(*d*)3,(*l*)3]
+
+
+ExpValue$default["Bc->\[Tau]\[Nu]"] := Around[0,0.3]
+ExpInfo["Bc->\[Tau]\[Nu]"] := Row[{"Condition that the total width is not saturated ", Ref["PDGK"]}]
+
+
+SMPrediction$default["Bc->\[Tau]\[Nu]"] := SEW Lifetime["Bc"] Param["GF"]^2/(8\[Pi]) DecayConstant["Bc"]^2 Mass["Bc"] Mass["\[Tau]"]^2 (1-Mass["\[Tau]"]^2/Mass["Bc"]^2)^2 Abs[Vckm[2,3]]^2 /.SubstituteSM/.GetParameters[Errors->True]
+SMInfo["Bc->\[Tau]\[Nu]"] := Row[{"Rosner et al. ", Hyperlink["1509.02220","https://arxiv.org/abs/1509.02220"]}]
+
+
+NPInfo["Bc->\[Tau]\[Nu]"] := Row[{"Becirevic et al.",Hyperlink["2012.09872","https://arxiv.org/abs/2012.09872"]}]
+
+
+LowScale$default["Bc->\[Tau]\[Nu]"] := Mass["b"]/.GetParameters[]
+
+
+(* ::Subsubsection::Closed:: *)
+(*Bc -> \[Mu]\[Nu] *)
+
+
+TheoryExpression["Bc->\[Mu]\[Nu]"] := BrPtol\[Nu]["Bc",(*u*)2,(*d*)3,(*u=l*)2]
+
+
+ExpValue$default["Bc->\[Mu]\[Nu]"] := Around[0,0.3]
+ExpInfo["Bc->\[Mu]\[Nu]"] := Row[{"Condition that the total width is not saturated ", Ref["PDGK"]}]
+
+
+SMPrediction$default["Bc->\[Mu]\[Nu]"] := SEW Lifetime["Bc"] Param["GF"]^2/(8\[Pi]) DecayConstant["Bc"]^2 Mass["Bc"] Mass["\[Mu]"]^2 (1-Mass["\[Mu]"]^2/Mass["Bc"]^2)^2 Abs[Vckm[2,3]]^2 /.GetParameters[Errors->True] /.SubstituteSM
+SMInfo["Bc->\[Mu]\[Nu]"] := Row[{"Rosner et al. ", Hyperlink["1509.02220","https://arxiv.org/pdf/1509.02220"]}]
+
+
+NPInfo["Bc->\[Mu]\[Nu]"] := Row[{"Becirevic et al.",Hyperlink["2012.09872","https://arxiv.org/abs/2012.09872"]}]
+
+
+LowScale$default["Bc->\[Mu]\[Nu]"] := Mass["b"]/.GetParameters[]
+
+
+(* ::Subsubsection::Closed:: *)
+(*Bc -> e\[Nu] *)
+
+
+TheoryExpression["Bc->e\[Nu]"] := BrPtol\[Nu]["Bc",(*u*)2,(*d*)3,(*l*)1]
+
+
+ExpValue$default["Bc->e\[Nu]"] := Around[0,0.3]
+ExpInfo["Bc->e\[Nu]"] := Row[{"Condition that the total width is not saturated ", Ref["PDGK"]}]
+
+
+SMPrediction$default["Bc->e\[Nu]"] := SEW Lifetime["Bc"] Param["GF"]^2/(8\[Pi]) DecayConstant["Bc"]^2 Mass["Bc"] Mass["e"]^2 (1-Mass["e"]^2/Mass["Bc"]^2)^2 Abs[Vckm[2,3]]^2 /.SubstituteSM /.GetParameters[Errors->True]
+SMInfo["Bc->e\[Nu]"] := Row[{"Rosner et al. ", Hyperlink["1509.02220","https://arxiv.org/pdf/1509.02220"]}]
+
+
+NPInfo["Bc->e\[Nu]"] := Row[{"Becirevic et al.",Hyperlink["2012.09872","https://arxiv.org/abs/2012.09872"]}]
+
+
+LowScale$default["Bc->e\[Nu]"] := Mass["b"]/.GetParameters[]
 
 
 (* ::Subsection:: *)
@@ -603,73 +735,6 @@ NPInfo["RBD\[Tau]l"] := Row[{"Becirevic et al.",Hyperlink["2012.09872","https://
 
 
 LowScale$default["RBD\[Tau]l"] := Mass["b"]/.GetParameters[]
-
-
-(* ::Subsection:: *)
-(*Leptonic*)
-
-
-(* ::Subsubsection::Closed:: *)
-(*Bc -> \[Tau]\[Nu]*)
-
-
-TheoryExpression["Bc->\[Tau]\[Nu]"] := BrPtol\[Nu]["Bc",(*u*)2,(*d*)3,(*l*)3]
-
-
-ExpValue$default["Bc->\[Tau]\[Nu]"] := Around[0,0.3]
-ExpInfo["Bc->\[Tau]\[Nu]"] := Row[{"Condition that the total width is not saturated ", Ref["PDGK"]}]
-
-
-SMPrediction$default["Bc->\[Tau]\[Nu]"] := SEW Lifetime["Bc"] Param["GF"]^2/(8\[Pi]) DecayConstant["Bc"]^2 Mass["Bc"] Mass["\[Tau]"]^2 (1-Mass["\[Tau]"]^2/Mass["Bc"]^2)^2 Abs[Vckm[2,3]]^2 /.SubstituteSM/.GetParameters[Errors->True]
-SMInfo["Bc->\[Tau]\[Nu]"] := Row[{"Rosner et al. ", Hyperlink["1509.02220","https://arxiv.org/abs/1509.02220"]}]
-
-
-NPInfo["Bc->\[Tau]\[Nu]"] := Row[{"Becirevic et al.",Hyperlink["2012.09872","https://arxiv.org/abs/2012.09872"]}]
-
-
-LowScale$default["Bc->\[Tau]\[Nu]"] := Mass["b"]/.GetParameters[]
-
-
-(* ::Subsubsection::Closed:: *)
-(*Bc -> \[Mu]\[Nu] *)
-
-
-TheoryExpression["Bc->\[Mu]\[Nu]"] := BrPtol\[Nu]["Bc",(*u*)2,(*d*)3,(*u=l*)2]
-
-
-ExpValue$default["Bc->\[Mu]\[Nu]"] := Around[0,0.3]
-ExpInfo["Bc->\[Mu]\[Nu]"] := Row[{"Condition that the total width is not saturated ", Ref["PDGK"]}]
-
-
-SMPrediction$default["Bc->\[Mu]\[Nu]"] := SEW Lifetime["Bc"] Param["GF"]^2/(8\[Pi]) DecayConstant["Bc"]^2 Mass["Bc"] Mass["\[Mu]"]^2 (1-Mass["\[Mu]"]^2/Mass["Bc"]^2)^2 Abs[Vckm[2,3]]^2 /.GetParameters[Errors->True] /.SubstituteSM
-SMInfo["Bc->\[Mu]\[Nu]"] := Row[{"Rosner et al. ", Hyperlink["1509.02220","https://arxiv.org/pdf/1509.02220"]}]
-
-
-NPInfo["Bc->\[Mu]\[Nu]"] := Row[{"Becirevic et al.",Hyperlink["2012.09872","https://arxiv.org/abs/2012.09872"]}]
-
-
-LowScale$default["Bc->\[Mu]\[Nu]"] := Mass["b"]/.GetParameters[]
-
-
-(* ::Subsubsection::Closed:: *)
-(*Bc -> e\[Nu] *)
-
-
-TheoryExpression["Bc->e\[Nu]"] := BrPtol\[Nu]["Bc",(*u*)2,(*d*)3,(*l*)1]
-
-
-ExpValue$default["Bc->e\[Nu]"] := Around[0,0.3]
-ExpInfo["Bc->e\[Nu]"] := Row[{"Condition that the total width is not saturated ", Ref["PDGK"]}]
-
-
-SMPrediction$default["Bc->e\[Nu]"] := SEW Lifetime["Bc"] Param["GF"]^2/(8\[Pi]) DecayConstant["Bc"]^2 Mass["Bc"] Mass["e"]^2 (1-Mass["e"]^2/Mass["Bc"]^2)^2 Abs[Vckm[2,3]]^2 /.SubstituteSM /.GetParameters[Errors->True]
-SMInfo["Bc->e\[Nu]"] := Row[{"Rosner et al. ", Hyperlink["1509.02220","https://arxiv.org/pdf/1509.02220"]}]
-
-
-NPInfo["Bc->e\[Nu]"] := Row[{"Becirevic et al.",Hyperlink["2012.09872","https://arxiv.org/abs/2012.09872"]}]
-
-
-LowScale$default["Bc->e\[Nu]"] := Mass["b"]/.GetParameters[]
 
 
 (* ::Chapter::Closed:: *)
