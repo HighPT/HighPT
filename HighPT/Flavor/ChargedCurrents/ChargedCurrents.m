@@ -152,7 +152,7 @@ Br\[Tau]toP\[Nu][P_,(*u*)i_,(*d*)j_] := Lifetime[\[Tau]]/(16 \[Pi])DecayConstant
 (*s,d -> u -- TODO*)
 
 
-ObservableList["s,d->u"] = {}
+ObservableList["s,d->u"] = {"R\[Tau]K\[Pi]"}
 
 
 (* ::Subsection:: *)
@@ -256,6 +256,18 @@ LowScale$default["R\[Tau]K\[Pi]"] := 2 (*GeV*) /.GetParameters[]
 
 (* ::Subsection:: *)
 (*Semileptonic*)
+
+
+(* ::Subsubsection:: *)
+(*K->\[Pi]e\[Nu]*)
+
+
+(* ::Subsubsection:: *)
+(*K->\[Pi]\[Mu]\[Nu]*)
+
+
+(* ::Subsubsection:: *)
+(*K->\[Pi]\[Mu]\[Nu]/K->\[Pi]e\[Nu]*)
 
 
 (* ::Section:: *)
@@ -383,6 +395,10 @@ LowScale$default["RD\[Mu]\[Tau]"] := 2 (*GeV*)
 
 (* ::Subsubsection:: *)
 (*D -> \[Pi]\[Mu]\[Nu]*)
+
+
+(* ::Subsubsection:: *)
+(*D -> \[Pi]\[Mu]\[Nu]/D -> \[Pi]e\[Nu]*)
 
 
 (* ::Section:: *)
@@ -533,6 +549,10 @@ LowScale$default["RDs\[Mu]\[Tau]"] := 2 (*GeV*)
 
 (* ::Subsubsection:: *)
 (*D -> K\[Mu]\[Nu]*)
+
+
+(* ::Subsubsection:: *)
+(*D -> K\[Mu]\[Nu]/D -> Ke\[Nu]*)
 
 
 (* ::Section:: *)
