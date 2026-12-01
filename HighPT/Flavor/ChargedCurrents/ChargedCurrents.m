@@ -57,6 +57,11 @@ ObservableList["ChargedCurrents"] := ObservableList/@ObservableSectors["ChargedC
 (* Conversion factor: Limits from 90%CL to 95%CL *)
 conv90to95CL = 1.34198;
 
+(* Shortcut for fermion masses *)
+me = {Mass["e"],Mass["\[Mu]"],Mass["\[Tau]"]};
+mu = {Mass["u"],Mass["c"]};
+md = {Mass["d"],Mass["s"],Mass["b"]};
+
 
 (* ::Subsection:: *)
 (*Higher-order corrections -- to add references*)
@@ -130,15 +135,17 @@ mean\[CapitalGamma]obs[proc_String] := Sum[Re[c1*c2\[Conjugate]]*Phi[proc,c1,c2]
 
 
 (* ::Subsection:: *)
-(*Leptonic expressions*)
+(*Leptonic decay expressions*)
 
 
-(* P\[Rule]l\[Nu] from Subscript[d, j]\[Rule]Subscript[u, i]Subscript[\[ScriptL], k]\[Nu], summing over neutrino flavors *)
+(* P\[Rule]l\[Nu] from dj\[Rule]ui \[ScriptL]k \[Nu], summing over neutrino flavors *)
 
-me = {Mass["e"],Mass["\[Mu]"],Mass["\[Tau]"]};
-mu = {Mass["u"],Mass["c"]};
-md = {Mass["d"],Mass["s"],Mass["b"]};
 BrPtol\[Nu][P_,(*u*)i_,(*d*)j_,(*l*)k_] := Lifetime[P]/(64 \[Pi]) DecayConstant[P]^2 Mass[P] me[[k]]^2 (1-me[[k]]^2/Mass[P]^2)^2 Sum[Abs[WCL["\[Nu]eduVLL",{l,k,j,i}]-WCL["\[Nu]eduVLR",{l,k,j,i}]+Mass[P]^2/(me[[k]](mu[[i]]+md[[j]])) (WCL["\[Nu]eduSRL",{l,k,j,i}]-WCL["\[Nu]eduSRR",{l,k,j,i}])]^2,{l,1,3}]
+
+
+(* \[Tau]\[Rule]P\[Nu] from \[Tau]->ui dj \[Nu]*)
+
+Br\[Tau]toP\[Nu][P_,(*u*)i_,(*d*)j_] := Lifetime[\[Tau]]/(16 \[Pi])DecayConstant[P]^2 m\[Tau]^3 (1-Mass[P]^2/m\[Tau]^2)^2 Sum[Abs[WCL["\[Nu]eduVLL",{l,3,j,i}]-WCL["\[Nu]eduVLR",{l,3,j,i}]-Mass[P]^2/(me[[k]](mu[[i]]+md[[j]])) (WCL["\[Nu]eduSRL",{l,3,j,i}]-WCL["\[Nu]eduSRR",{l,3,j,i}])]^2,{l,1,3}]
 
 
 (* ::Section:: *)
@@ -153,11 +160,82 @@ ObservableList["s,d->u"] = {}
 
 
 (* ::Subsubsection:: *)
+(*\[Pi] -> e\[Nu]  - TO DO*)
+
+
+(* ::Subsubsection:: *)
 (*\[Pi] -> \[Mu]\[Nu]  - TO DO*)
 
 
 (* ::Subsubsection:: *)
+(*K -> e\[Nu]  - TO DO*)
+
+
+(* ::Subsubsection:: *)
 (*K -> \[Mu]\[Nu]  - TO DO*)
+
+
+(* ::Subsubsection::Closed:: *)
+(*\[Tau] -> \[Pi]\[Nu]*)
+
+
+TheoryExpression["\[Tau]->\[Pi]\[Nu]"] := Br\[Tau]toP\[Nu]["\[Pi]+",(*u*)1,(*d*)1,(*l*)3]
+
+
+ExpValue$default["\[Tau]->\[Pi]\[Nu]"] := Around[0.1082,0.0005]10^-2
+ExpInfo["\[Tau]->\[Pi]\[Nu]"] := Row[{"HFLAV", Hyperlink["2411.18639","https://arxiv.org/abs/2411.18639"]}]
+
+
+SMPrediction$default["\[Tau]->\[Pi]\[Nu]"] :=
+SMInfo["\[Tau]->\[Pi]\[Nu]"] := Row[{"Pich. ", Hyperlink["1310.7922","https://arxiv.org/abs/1310.7922"]}]
+
+
+NPInfo["\[Tau]->\[Pi]\[Nu]"] := Row[{"Becirevic et al.",Hyperlink["2012.09872","https://arxiv.org/abs/2012.09872"]}]
+
+
+LowScale$default["\[Tau]->\[Pi]\[Nu]"] := 2 (*GeV*) /.GetParameters[]
+
+
+(* ::Subsubsection::Closed:: *)
+(*\[Tau] -> K\[Nu]  *)
+
+
+TheoryExpression["\[Tau]->K\[Nu]"] := Br\[Tau]toP\[Nu]["K+",(*u*)1,(*d*)2,(*l*)3]
+
+
+ExpValue$default["\[Tau]->K\[Nu]"] := Around[0.697,0.010]10^-2
+ExpInfo["\[Tau]->K\[Nu]"] := Row[{"HFLAV", Hyperlink["2411.18639","https://arxiv.org/abs/2411.18639"]}]
+
+
+SMPrediction$default["\[Tau]->K\[Nu]"] := SEW Lifetime["D+"] Param["GF"]^2/(8\[Pi]) DecayConstant["D+"]^2 Mass["D+"] Mass["\[Tau]"]^2 (1-Mass["\[Tau]"]^2/Mass["D+"]^2)^2 Abs[Vckm[2,1]]^2 /.SubstituteSM /.GetParameters[Errors->True]
+SMInfo["\[Tau]->K\[Nu]"] := Row[{"Pich. ", Hyperlink["1310.7922","https://arxiv.org/abs/1310.7922"]}]
+
+
+NPInfo["\[Tau]->K\[Nu]"] := Row[{"Becirevic et al.",Hyperlink["2012.09872","https://arxiv.org/abs/2012.09872"]}]
+
+
+LowScale$default["\[Tau]->K\[Nu]"] := 2 (*GeV*) /.GetParameters[]
+
+
+(* ::Subsubsection::Closed:: *)
+(*R\[Tau]K\[Pi] = \[Tau] -> K\[Nu] /\[Tau]->\[Pi]\[Nu] *)
+
+
+TheoryExpression["R\[Tau]K\[Pi]"] := Br\[Tau]toP\[Nu]["K+",(*u*)1,(*d*)2,(*l*)3]/Br\[Tau]toP\[Nu]["\[Pi]+",(*u*)1,(*d*)1,(*l*)3]
+
+
+ExpValue$default["R\[Tau]K\[Pi]"] := Around[0.0644,0.0009]10^-2
+ExpInfo["R\[Tau]K\[Pi]"] := Row[{"HFLAV", Hyperlink["2411.18639","https://arxiv.org/abs/2411.18639"]}]
+
+
+SMPrediction$default["R\[Tau]K\[Pi]"] :=
+SMInfo[["R\[Tau]K\[Pi]"]] := Row[{"Pich. ", Hyperlink["1310.7922","https://arxiv.org/abs/1310.7922"]}]
+
+
+NPInfo["R\[Tau]K\[Pi]"] := Row[{"Becirevic et al.",Hyperlink["2012.09872","https://arxiv.org/abs/2012.09872"]}]
+
+
+LowScale$default["R\[Tau]K\[Pi]"] := 2 (*GeV*) /.GetParameters[]
 
 
 (* ::Subsubsection:: *)
@@ -165,7 +243,11 @@ ObservableList["s,d->u"] = {}
 
 
 (* ::Subsubsection:: *)
-(*K -> \[Mu]\[Nu]/K->e\[Nu] - TO DO*)
+(*R\[Pi]\[Mu]e = \[Pi] -> \[Mu]\[Nu]/\[Pi]->e\[Nu] - TO DO*)
+
+
+(* ::Subsubsection:: *)
+(*RK\[Mu]e =K -> \[Mu]\[Nu]/K->e\[Nu] - TO DO*)
 
 
 (* ::Subsubsection:: *)
@@ -188,7 +270,7 @@ ObservableList["c->d"] = {"D->e\[Nu]","D->\[Mu]\[Nu]","D->\[Tau]\[Nu]"(*,
 (*Leptonic*)
 
 
-(* ::Subsubsection::Closed:: *)
+(* ::Subsubsection:: *)
 (*D -> \[Tau]\[Nu]*)
 
 
@@ -737,7 +819,7 @@ NPInfo["RBD\[Tau]l"] := Row[{"Becirevic et al.",Hyperlink["2012.09872","https://
 LowScale$default["RBD\[Tau]l"] := Mass["b"]/.GetParameters[]
 
 
-(* ::Chapter::Closed:: *)
+(* ::Chapter:: *)
 (*OLD -- to be replaced little by little*)
 
 

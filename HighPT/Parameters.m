@@ -665,16 +665,23 @@ Info$default[Lifetime["Bc"]] := Row[{"HFLAV", Hyperlink["https://hflav-eos.web.c
 
 
 $allowedDecayConstants = {
-	"K+/\[Pi]+",
+	"\[Pi]+","K+","K+/\[Pi]+",
 	"D+","Ds",
 	"B+","Bs","Bc"
 };
 
 
+(* Input for K\[Mu]2/\[Pi]\[Mu]2 that uses QED+QCD on the lattice*)
 DecayConstant["K+/\[Pi]+"][Default] := Around[1.1978,0.0022];
 Info$default[DecayConstant["K+/\[Pi]+"]] := Row[{"Average in the isospin-limit ratio, Nf = 2+1+1, ", Hyperlink["2208.11707","https://arxiv.org/pdf/2208.11707"]}]
-(*DecayConstant["K+"][Default] := Around[0.1557,0.0003];
-Info$default[DecayConstant["K"]] := Row[{"FLAG 2024 average, Nf = 2+1+1, ", Hyperlink["2411.04268","https://arxiv.org/pdf/2411.04268"]}]*)
+
+
+DecayConstant["\[Pi]+"][Default] := Around[0.1302,0.0008];
+Info$default[DecayConstant["\[Pi]+"]] := Row[{"FLAG 2024 average, Nf = 2+1,   ", Hyperlink["2411.04268","https://arxiv.org/pdf/2411.04268"]}]
+
+
+DecayConstant["K+"][Default] := Around[0.1557,0.0003];
+Info$default[DecayConstant["K+"]] := Row[{"FLAG 2024 average, Nf = 2+1+1, ", Hyperlink["2411.04268","https://arxiv.org/pdf/2411.04268"]}]
 
 
 DecayConstant["D+"][Default] := Around[212.0,0.7]*10^-3;
