@@ -152,7 +152,9 @@ Br\[Tau]toP\[Nu][P_,(*u*)i_,(*d*)j_] := Lifetime[\[Tau]]/(16 \[Pi])DecayConstant
 (*s,d -> u -- TODO*)
 
 
-ObservableList["s,d->u"] = {"R\[Tau]K\[Pi]"}
+ObservableList["s,d->u"] = {"R\[Tau]K\[Pi]","R\[Pi]e\[Mu]","RKe\[Mu]",
+                            "rK\[Pi]\[Mu]"(*,"r\[Tau]K\[Mu]",
+                            "Kl3stuff"*)}
 
 
 (* ::Subsection:: *)
@@ -160,19 +162,94 @@ ObservableList["s,d->u"] = {"R\[Tau]K\[Pi]"}
 
 
 (* ::Subsubsection:: *)
-(*\[Pi] -> e\[Nu]  - TO DO*)
+(*\[Pi] -> e\[Nu]  - TO add QED corrections; TO CHECK if experiment makes sense*)
+
+
+TheoryExpression["\[Pi]->e\[Nu]"] := BrPtol\[Nu]["\[Pi]+",(*u*)1,(*d*)1,(*l*)1]
+
+
+(* To check if this is consistent with ratio *)
+ExpValue$default["\[Pi]->e\[Nu]"] := Around[1.230,0.004]10^-4
+ExpInfo["\[Pi]->e\[Nu]"] := Row[{"PDG", Ref["PDGK"]}]
+
+
+(* To add QED corrections *)
+SMPrediction$default["\[Pi]->e\[Nu]"] := SEW Lifetime["\[Pi]+"] Param["GF"]^2/(8\[Pi]) DecayConstant["\[Pi]+"]^2 Mass["\[Pi]+"] Mass["e"]^2 (1-Mass["e"]^2/Mass["\[Pi]+"]^2)^2 Abs[Vckm[1,1]]^2 /.SubstituteSM /.GetParameters[Errors->True]
+SMInfo["\[Pi]->e\[Nu]"] := Row[{"Rosner et al. ", Hyperlink["1509.02220","https://arxiv.org/abs/1509.02220"]}]
+
+
+NPInfo["\[Pi]->e\[Nu]"] := Row[{"Becirevic et al.",Hyperlink["2012.09872","https://arxiv.org/abs/2012.09872"]}]
+
+
+LowScale$default["\[Pi]->e\[Nu]"] := 2 (*GeV*) /.GetParameters[]
 
 
 (* ::Subsubsection:: *)
-(*\[Pi] -> \[Mu]\[Nu]  - TO DO*)
+(*\[Pi] -> \[Mu]\[Nu]  - TO add QED corrections; TO CHECK if experiment makes sense*)
+
+
+TheoryExpression["\[Pi]->\[Mu]\[Nu]"] := BrPtol\[Nu]["\[Pi]+",(*u*)1,(*d*)1,(*l*)2]
+
+
+(* To check if this is consistent with ratio *)
+ExpValue$default["\[Pi]->\[Mu]\[Nu]"] := Around[99.98770,0.00004]10^-2
+ExpInfo["\[Pi]->\[Mu]\[Nu]"] := Row[{"PDG", Ref["PDGK"]}]
+
+
+(* To add QED corrections *)
+SMPrediction$default["\[Pi]->\[Mu]\[Nu]"] := SEW Lifetime["\[Pi]+"] Param["GF"]^2/(8\[Pi]) DecayConstant["\[Pi]+"]^2 Mass["\[Pi]+"] Mass["\[Mu]"]^2 (1-Mass["\[Mu]"]^2/Mass["\[Pi]+"]^2)^2 Abs[Vckm[1,1]]^2 /.SubstituteSM /.GetParameters[Errors->True]
+SMInfo["\[Pi]->\[Mu]\[Nu]"] := Row[{"Rosner et al. ", Hyperlink["1509.02220","https://arxiv.org/abs/1509.02220"]}]
+
+
+NPInfo["\[Pi]->\[Mu]\[Nu]"] := Row[{"Becirevic et al.",Hyperlink["2012.09872","https://arxiv.org/abs/2012.09872"]}]
+
+
+LowScale$default["\[Pi]->\[Mu]\[Nu]"] := 2 (*GeV*) /.GetParameters[]
 
 
 (* ::Subsubsection:: *)
-(*K -> e\[Nu]  - TO DO*)
+(*K -> e\[Nu]   - TO add QED corrections; TO CHECK if experiment makes sense*)
+
+
+TheoryExpression["K->e\[Nu]"] := BrPtol\[Nu]["K+",(*u*)1,(*d*)2,(*l*)1]
+
+
+(* To check if this is consistent with ratio *)
+ExpValue$default["K->e\[Nu]"] := Around[1.582,0.007]10^-5
+ExpInfo["K->e\[Nu]"] := Row[{"PDG", Ref["PDGK"]}]
+
+
+(* To add QED corrections *)
+SMPrediction$default["K->e\[Nu]"] := SEW Lifetime["K+"] Param["GF"]^2/(8\[Pi]) DecayConstant["K+"]^2 Mass["K+"] Mass["e"]^2 (1-Mass["e"]^2/Mass["K+"]^2)^2 Abs[Vckm[1,2]]^2 /.SubstituteSM /.GetParameters[Errors->True]
+SMInfo["K->e\[Nu]"] := Row[{"Rosner et al. ", Hyperlink["1509.02220","https://arxiv.org/abs/1509.02220"]}]
+
+
+NPInfo["K->e\[Nu]"] := Row[{"Becirevic et al.",Hyperlink["2012.09872","https://arxiv.org/abs/2012.09872"]}]
+
+
+LowScale$default["K->e\[Nu]"] := 2 (*GeV*) /.GetParameters[]
 
 
 (* ::Subsubsection:: *)
-(*K -> \[Mu]\[Nu]  - TO DO*)
+(*K -> \[Mu]\[Nu]  - TO add QED corrections*)
+
+
+TheoryExpression["K->\[Mu]\[Nu]"] := BrPtol\[Nu]["K+",(*u*)1,(*d*)2,(*l*)2]
+
+
+ExpValue$default["K->\[Mu]\[Nu]"] := Around[63.60,0.16]10^-2
+ExpInfo["K->\[Mu]\[Nu]"] := Row[{"PDG", Ref["PDGK"]}]
+
+
+(* To add QED corrections *)
+SMPrediction$default["K->\[Mu]\[Nu]"] := SEW Lifetime["K+"] Param["GF"]^2/(8\[Pi]) DecayConstant["K+"]^2 Mass["K+"] Mass["\[Mu]"]^2 (1-Mass["\[Mu]"]^2/Mass["K+"]^2)^2 Abs[Vckm[1,2]]^2 /.SubstituteSM /.GetParameters[Errors->True]
+SMInfo["K->\[Mu]\[Nu]"] := Row[{"Rosner et al. ", Hyperlink["1509.02220","https://arxiv.org/abs/1509.02220"]}]
+
+
+NPInfo["K->\[Mu]\[Nu]"] := Row[{"Becirevic et al.",Hyperlink["2012.09872","https://arxiv.org/abs/2012.09872"]}]
+
+
+LowScale$default["K->\[Mu]\[Nu]"] := 2 (*GeV*) /.GetParameters[]
 
 
 (* ::Subsubsection::Closed:: *)
@@ -186,7 +263,7 @@ ExpValue$default["\[Tau]->\[Pi]\[Nu]"] := Around[0.1082,0.0005]10^-2
 ExpInfo["\[Tau]->\[Pi]\[Nu]"] := Row[{"HFLAV", Hyperlink["2411.18639","https://arxiv.org/abs/2411.18639"]}]
 
 
-SMPrediction$default["\[Tau]->\[Pi]\[Nu]"] :=
+SMPrediction$default["\[Tau]->\[Pi]\[Nu]"] := SEW Lifetime["\[Tau]"] Param["GF"]^2/(16 \[Pi]) DecayConstant["\[Tau]"]^2 Mass["\[Tau]"]^3 (1-Mass["\[Pi]+"]^2/Mass["\[Tau]"]^2)^2 Abs[Vckm[1,1]]^2 /.SubstituteSM /.GetParameters[Errors->True]
 SMInfo["\[Tau]->\[Pi]\[Nu]"] := Row[{"Pich. ", Hyperlink["1310.7922","https://arxiv.org/abs/1310.7922"]}]
 
 
@@ -207,7 +284,7 @@ ExpValue$default["\[Tau]->K\[Nu]"] := Around[0.697,0.010]10^-2
 ExpInfo["\[Tau]->K\[Nu]"] := Row[{"HFLAV", Hyperlink["2411.18639","https://arxiv.org/abs/2411.18639"]}]
 
 
-SMPrediction$default["\[Tau]->K\[Nu]"] := SEW Lifetime["D+"] Param["GF"]^2/(8\[Pi]) DecayConstant["D+"]^2 Mass["D+"] Mass["\[Tau]"]^2 (1-Mass["\[Tau]"]^2/Mass["D+"]^2)^2 Abs[Vckm[2,1]]^2 /.SubstituteSM /.GetParameters[Errors->True]
+SMPrediction$default["\[Tau]->K\[Nu]"] := SEW Lifetime["\[Tau]"] Param["GF"]^2/(16 \[Pi]) DecayConstant["\[Tau]"]^2 Mass["\[Tau]"]^3 (1-Mass["K+"]^2/Mass["\[Tau]"]^2)^2 Abs[Vckm[1,2]]^2 /.SubstituteSM /.GetParameters[Errors->True]
 SMInfo["\[Tau]->K\[Nu]"] := Row[{"Pich. ", Hyperlink["1310.7922","https://arxiv.org/abs/1310.7922"]}]
 
 
@@ -217,8 +294,8 @@ NPInfo["\[Tau]->K\[Nu]"] := Row[{"Becirevic et al.",Hyperlink["2012.09872","http
 LowScale$default["\[Tau]->K\[Nu]"] := 2 (*GeV*) /.GetParameters[]
 
 
-(* ::Subsubsection::Closed:: *)
-(*R\[Tau]K\[Pi] = \[Tau] -> K\[Nu] /\[Tau]->\[Pi]\[Nu] *)
+(* ::Subsubsection:: *)
+(*R\[Tau]K\[Pi] = \[Tau] -> K\[Nu] /\[Tau]->\[Pi]\[Nu] - TO add QED corrections*)
 
 
 TheoryExpression["R\[Tau]K\[Pi]"] := Br\[Tau]toP\[Nu]["K+",(*u*)1,(*d*)2,(*l*)3]/Br\[Tau]toP\[Nu]["\[Pi]+",(*u*)1,(*d*)1,(*l*)3]
@@ -228,7 +305,7 @@ ExpValue$default["R\[Tau]K\[Pi]"] := Around[0.0644,0.0009]10^-2
 ExpInfo["R\[Tau]K\[Pi]"] := Row[{"HFLAV", Hyperlink["2411.18639","https://arxiv.org/abs/2411.18639"]}]
 
 
-SMPrediction$default["R\[Tau]K\[Pi]"] :=
+SMPrediction$default["R\[Tau]K\[Pi]"] := DecayConstant["K+/\[Pi]+"]^2 Abs[Vckm[1,2]/Vckm[1,1]]^2 (1-Mass["K+"]^2/Mass["\[Tau]+"]^2)^2/(1-Mass["\[Pi]+"]^2/Mass["\[Tau]"]^2)^2  /. GetParameters[Errors->True]
 SMInfo[["R\[Tau]K\[Pi]"]] := Row[{"Pich. ", Hyperlink["1310.7922","https://arxiv.org/abs/1310.7922"]}]
 
 
@@ -239,19 +316,70 @@ LowScale$default["R\[Tau]K\[Pi]"] := 2 (*GeV*) /.GetParameters[]
 
 
 (* ::Subsubsection:: *)
-(*K -> \[Mu]\[Nu]/\[Pi]->\[Mu]\[Nu]  - TO DO*)
+(*rK\[Pi]\[Mu] = K -> \[Mu]\[Nu]/\[Pi]->\[Mu]\[Nu]  - TO add QED corrections*)
+
+
+TheoryExpression["rK\[Pi]\[Mu]"] := BrPtol\[Nu]["K+",(*u*)1,(*d*)2,(*l*)2]/BrPtol\[Nu]["K+",(*u*)1,(*d*)1,(*l*)2]
+
+
+ExpValue$default["rK\[Pi]\[Mu]"] := ExpValue$default["K->\[Mu]\[Nu]"]/ExpValue$default["\[Pi]->\[Mu]\[Nu]"]
+ExpInfo["rK\[Pi]\[Mu]"] := Row[{"PDG", Ref["PDGK"]}]
+
+
+SMPrediction$default["rK\[Pi]\[Mu]"] := DecayConstant["K+/\[Pi]+"]^2 Abs[Vckm[1,2]/Vckm[1,1]]^2 (1-Mass["\[Mu]"]^2/Mass["K+"]^2)^2/(1-Mass["\[Mu]"]^2/Mass["\[Pi]+"]^2)^2  /. GetParameters[Errors->True]
+SMInfo["rK\[Pi]\[Mu]"] := Row[{"Pich. ", Hyperlink["1310.7922","https://arxiv.org/abs/1310.7922"]}]
+
+
+NPInfo["rK\[Pi]\[Mu]"] := Row[{"Becirevic et al.",Hyperlink["2012.09872","https://arxiv.org/abs/2012.09872"]}]
+
+
+LowScale$default["rK\[Pi]\[Mu]"] := 2 (*GeV*) /.GetParameters[]
 
 
 (* ::Subsubsection:: *)
-(*R\[Pi]\[Mu]e = \[Pi] -> \[Mu]\[Nu]/\[Pi]->e\[Nu] - TO DO*)
+(*R\[Pi]\[Mu]e = \[Pi] -> e\[Nu]/\[Pi]->\[Mu]\[Nu] - TO add QED corrections*)
+
+
+TheoryExpression["R\[Pi]e\[Mu]"] := BrPtol\[Nu]["\[Pi]+",(*u*)1,(*d*)1,(*l*)1]/BrPtol\[Nu]["\[Pi]+",(*u*)1,(*d*)1,(*l*)2]
+
+
+ExpValue$default["R\[Pi]e\[Mu]"] := Around[1.2327,0.0023]10^-4
+ExpInfo["R\[Pi]e\[Mu]"] := Row[{"PDG", Ref["PDGK"]}]
+
+
+SMPrediction$default["R\[Pi]e\[Mu]"] := (1-Mass["e"]^2/Mass["\[Pi]+"]^2)^2/(1-Mass["\[Mu]"]^2/Mass["\[Pi]+"]^2)^2  /. GetParameters[Errors->True]
+SMInfo["R\[Pi]e\[Mu]"] := Row[{"Boyle et al.",Hyperlink["2607.22358","https://arxiv.org/abs/2607.22358"]}]
+
+
+NPInfo["R\[Pi]e\[Mu]"] := Row[{"Becirevic et al.",Hyperlink["2012.09872","https://arxiv.org/abs/2012.09872"]}]
+
+
+LowScale$default["R\[Pi]e\[Mu]"] := 2 (*GeV*) /.GetParameters[]
 
 
 (* ::Subsubsection:: *)
-(*RK\[Mu]e =K -> \[Mu]\[Nu]/K->e\[Nu] - TO DO*)
+(*RK\[Mu]e =K -> \[Mu]\[Nu]/K->e\[Nu] -TO add QED corrections*)
+
+
+TheoryExpression["RKe\[Mu]"] := BrPtol\[Nu]["K+",(*u*)1,(*d*)s,(*l*)1]/BrPtol\[Nu]["K+",(*u*)1,(*d*)s,(*l*)2]
+
+
+ExpValue$default["RKe\[Mu]"] := Around[2.488,0.009]10^-5
+ExpInfo["RKe\[Mu]"] := Row[{"PDG", Ref["PDGK"]}]
+
+
+SMPrediction$default["RKe\[Mu]"] := (1-Mass["e"]^2/Mass["K+"]^2)^2/(1-Mass["\[Mu]"]^2/Mass["K+"]^2)^2  /. GetParameters[Errors->True]
+SMInfo["RKe\[Mu]"] := Row[{"Boyle et al.",Hyperlink["2607.22358","https://arxiv.org/abs/2607.22358"]}]
+
+
+NPInfo["RKe\[Mu]"] := Row[{"Becirevic et al.",Hyperlink["2012.09872","https://arxiv.org/abs/2012.09872"]}]
+
+
+LowScale$default["RKe\[Mu]"] := 2 (*GeV*) /.GetParameters[]
 
 
 (* ::Subsubsection:: *)
-(*\[Tau] -> K\[Nu]/K->\[Mu]\[Nu] - TO DO*)
+(*r\[Tau]K\[Mu] =\[Tau] -> K\[Nu]/K->\[Mu]\[Nu] - TO DO*)
 
 
 (* ::Subsection:: *)
@@ -282,7 +410,7 @@ ObservableList["c->d"] = {"D->e\[Nu]","D->\[Mu]\[Nu]","D->\[Tau]\[Nu]"(*,
 (*Leptonic*)
 
 
-(* ::Subsubsection:: *)
+(* ::Subsubsection::Closed:: *)
 (*D -> \[Tau]\[Nu]*)
 
 
