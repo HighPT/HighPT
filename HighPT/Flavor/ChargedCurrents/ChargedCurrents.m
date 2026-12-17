@@ -306,7 +306,7 @@ ExpInfo["R\[Tau]K\[Pi]"] := Row[{"HFLAV", Hyperlink["2411.18639","https://arxiv.
 
 
 SMPrediction$default["R\[Tau]K\[Pi]"] := DecayConstant["K+/\[Pi]+"]^2 Abs[Vckm[1,2]/Vckm[1,1]]^2 (1-Mass["K+"]^2/Mass["\[Tau]+"]^2)^2/(1-Mass["\[Pi]+"]^2/Mass["\[Tau]"]^2)^2  /. GetParameters[Errors->True]
-SMInfo[["R\[Tau]K\[Pi]"]] := Row[{"Pich. ", Hyperlink["1310.7922","https://arxiv.org/abs/1310.7922"]}]
+SMInfo["R\[Tau]K\[Pi]"] := Row[{"Pich. ", Hyperlink["1310.7922","https://arxiv.org/abs/1310.7922"]}]
 
 
 NPInfo["R\[Tau]K\[Pi]"] := Row[{"Becirevic et al.",Hyperlink["2012.09872","https://arxiv.org/abs/2012.09872"]}]
