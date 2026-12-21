@@ -42,7 +42,7 @@ PackageScope["PhiPPpl\[Nu]CorrRep"]
 (*Private:*)
 
 
-ObservableSectors["ChargedCurrents"] := {"b->u","b->c","s->u"};
+ObservableSectors["ChargedCurrents"] := {"b->u","b->c","s->u"(*,"s/d->u"*)};
 ObservableList["ChargedCurrents"] := ObservableList/@ObservableSectors["ChargedCurrents"]
 
 
@@ -848,11 +848,11 @@ NPInfo["Bc->\[Tau]\[Nu]"] := Row[{"Becirevic et al.",Hyperlink["2012.09872","htt
 LowScale$default["Bc->\[Tau]\[Nu]"] := Mass["b"]/.GetParameters[]
 
 
-(* ::Subsubsection::Closed:: *)
+(* ::Subsubsection:: *)
 (*Bc -> \[Mu]\[Nu] *)
 
 
-TheoryExpression["Bc->\[Mu]\[Nu]"] := BrPtol\[Nu]["Bc",(*u*)2,(*d*)3,(*u=l*)2]
+TheoryExpression["Bc->\[Mu]\[Nu]"] := BrPtol\[Nu]["Bc",(*u*)2,(*d*)3,(*l*)2]
 
 
 ExpValue$default["Bc->\[Mu]\[Nu]"] := Around[0,0.3]
