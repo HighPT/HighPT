@@ -67,6 +67,12 @@ md = {Mass["d"],Mass["s"],Mass["b"]};
 (*Higher-order corrections -- to add references*)
 
 
+(* QED corrections for RPe\[Mu] = B(P\[Rule]e\[Nu])/B(P\[Rule]\[Mu]\[Nu]); R=R0(1+\[Delta]QED)  [Boyle et al. 2607.22358]*)
+
+\[Delta]QED["R\[Pi]e\[Mu]"] = Around[-0.037547,0.000078]
+\[Delta]QED["RKe\[Mu]"] = Around[-0.03595,0.00012]
+
+
 SubstituteSM = {
 	\[Delta]EM["K+->\[Pi]0e\[Nu]"] -> Around[0.21,0.05]*10^-2,
 	\[Delta]EM["KL->\[Pi]-e\[Nu]"] -> Around[1.16,0.03]*10^-2,
@@ -337,7 +343,7 @@ LowScale$default["rK\[Pi]\[Mu]"] := 2 (*GeV*) /.GetParameters[]
 
 
 (* ::Subsubsection:: *)
-(*R\[Pi]\[Mu]e = \[Pi] -> e\[Nu]/\[Pi]->\[Mu]\[Nu] - TO add QED corrections*)
+(*R\[Pi]\[Mu]e = \[Pi] -> e\[Nu]/\[Pi]->\[Mu]\[Nu] *)
 
 
 TheoryExpression["R\[Pi]e\[Mu]"] := BrPtol\[Nu]["\[Pi]+",(*u*)1,(*d*)1,(*l*)1]/BrPtol\[Nu]["\[Pi]+",(*u*)1,(*d*)1,(*l*)2]
@@ -347,7 +353,7 @@ ExpValue$default["R\[Pi]e\[Mu]"] := Around[1.2327,0.0023]10^-4
 ExpInfo["R\[Pi]e\[Mu]"] := Row[{"PDG", Ref["PDGK"]}]
 
 
-SMPrediction$default["R\[Pi]e\[Mu]"] := (1-Mass["e"]^2/Mass["\[Pi]+"]^2)^2/(1-Mass["\[Mu]"]^2/Mass["\[Pi]+"]^2)^2  /. GetParameters[Errors->True]
+SMPrediction$default["R\[Pi]e\[Mu]"] := (1+\[Delta]QED["R\[Pi]e\[Mu]"])(1-Mass["e"]^2/Mass["\[Pi]+"]^2)^2/(1-Mass["\[Mu]"]^2/Mass["\[Pi]+"]^2)^2  /. GetParameters[Errors->True]
 SMInfo["R\[Pi]e\[Mu]"] := Row[{"Boyle et al.",Hyperlink["2607.22358","https://arxiv.org/abs/2607.22358"]}]
 
 
@@ -358,7 +364,7 @@ LowScale$default["R\[Pi]e\[Mu]"] := 2 (*GeV*) /.GetParameters[]
 
 
 (* ::Subsubsection:: *)
-(*RK\[Mu]e =K -> \[Mu]\[Nu]/K->e\[Nu] -TO add QED corrections*)
+(*RK\[Mu]e =K -> \[Mu]\[Nu]/K->e\[Nu] *)
 
 
 TheoryExpression["RKe\[Mu]"] := BrPtol\[Nu]["K+",(*u*)1,(*d*)s,(*l*)1]/BrPtol\[Nu]["K+",(*u*)1,(*d*)s,(*l*)2]
@@ -368,7 +374,7 @@ ExpValue$default["RKe\[Mu]"] := Around[2.488,0.009]10^-5
 ExpInfo["RKe\[Mu]"] := Row[{"PDG", Ref["PDGK"]}]
 
 
-SMPrediction$default["RKe\[Mu]"] := (1-Mass["e"]^2/Mass["K+"]^2)^2/(1-Mass["\[Mu]"]^2/Mass["K+"]^2)^2  /. GetParameters[Errors->True]
+SMPrediction$default["RKe\[Mu]"] := (1+\[Delta]QED["RKe\[Mu]"])(1-Mass["e"]^2/Mass["K+"]^2)^2/(1-Mass["\[Mu]"]^2/Mass["K+"]^2)^2  /. GetParameters[Errors->True]
 SMInfo["RKe\[Mu]"] := Row[{"Boyle et al.",Hyperlink["2607.22358","https://arxiv.org/abs/2607.22358"]}]
 
 

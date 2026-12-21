@@ -482,11 +482,11 @@ $allowedMasses = {
 (*Leptons*)
 
 
-Mass["e"][Default] := Around[0.510998928 10^-3,0.00000000015 10^-3]
+Mass["e"][Default] := Around[0.51099895069 10^-3,0.00000000016 10^-3]
 Info$default[Mass["e"]] := Row[{"PDG", Hyperlink["https://pdglive.lbl.gov/Particle.action?node=S003&init=0"]}]
 
 
-Mass["\[Mu]"][Default] := Around[.105658357,0.0000000023]
+Mass["\[Mu]"][Default] := Around[0.1056583755,0.0000000023]
 Info$default[Mass["\[Mu]"]] := Row[{"PDG", Hyperlink["https://pdglive.lbl.gov/Particle.action?node=S004&init=0"]}]
 
 
@@ -521,7 +521,7 @@ Mass["t"][Default] := Around[162.5,{1.5,2.1}];
 Mass["\[Pi]+"][Default] := Around[0.13957039,0.00000018];
 Mass["\[Pi]0"][Default] := Around[0.1349768,0.0000005];
 (* kaons *)
-Mass["K+"][Default] := Around[0.493677,0.000016];
+Mass["K+"][Default] := Around[0.493677,0.000013];
 Mass["K0"][Default] := Around[0.497611,0.000013];
 (* \[Eta] *)
 Mass["\[Eta]"][Default] := Around[0.547862,0.000017];
