@@ -214,7 +214,7 @@ NPInfo["\[Pi]->e\[Nu]"] := Row[{"Becirevic et al.",Hyperlink["2012.09872","https
 LowScale$default["\[Pi]->e\[Nu]"] := 2 (*GeV*) /.GetParameters[]
 
 
-(* ::Subsubsection::Closed:: *)
+(* ::Subsubsection:: *)
 (*\[Pi] -> \[Mu]\[Nu]  - TO CHECK if experiment makes sense*)
 
 
@@ -282,15 +282,15 @@ NPInfo["K->\[Mu]\[Nu]"] := Row[{"Becirevic et al.",Hyperlink["2012.09872","https
 LowScale$default["K->\[Mu]\[Nu]"] := 2 (*GeV*) /.GetParameters[]
 
 
-(* ::Subsubsection::Closed:: *)
+(* ::Subsubsection:: *)
 (*\[Tau] -> \[Pi]\[Nu]*)
 
 
 TheoryExpression["\[Tau]->\[Pi]\[Nu]"] := Br\[Tau]toP\[Nu]["\[Pi]+",(*u*)1,(*d*)1,(*l*)3]
 
 
-ExpValue$default["\[Tau]->\[Pi]\[Nu]"] := Around[0.1082,0.0005]10^-2
-ExpInfo["\[Tau]->\[Pi]\[Nu]"] := Row[{"HFLAV", Hyperlink["2411.18639","https://arxiv.org/abs/2411.18639"]}]
+ExpValue$default["\[Tau]->\[Pi]\[Nu]"] := Around[0.1163,0.0012]10^-2
+ExpInfo["\[Tau]->\[Pi]\[Nu]"] := Row[{"PDG", Hyperlink["PDGK"]}]
 
 
 SMPrediction$default["\[Tau]->\[Pi]\[Nu]"] := SEW Lifetime["\[Tau]"] Param["GF"]^2/(16 \[Pi]) DecayConstant["\[Tau]"]^2 Mass["\[Tau]"]^3 (1-Mass["\[Pi]+"]^2/Mass["\[Tau]"]^2)^2 Abs[Vckm[1,1]]^2 /.SubstituteSM /.GetParameters[Errors->True]
@@ -303,14 +303,14 @@ NPInfo["\[Tau]->\[Pi]\[Nu]"] := Row[{"Becirevic et al.",Hyperlink["2012.09872","
 LowScale$default["\[Tau]->\[Pi]\[Nu]"] := 2 (*GeV*) /.GetParameters[]
 
 
-(* ::Subsubsection::Closed:: *)
+(* ::Subsubsection:: *)
 (*\[Tau] -> K\[Nu]  *)
 
 
 TheoryExpression["\[Tau]->K\[Nu]"] := Br\[Tau]toP\[Nu]["K+",(*u*)1,(*d*)2,(*l*)3]
 
 
-ExpValue$default["\[Tau]->K\[Nu]"] := Around[0.697,0.010]10^-2
+ExpValue$default["\[Tau]->K\[Nu]"] := Around[0.685,0.023]10^-2
 ExpInfo["\[Tau]->K\[Nu]"] := Row[{"HFLAV", Hyperlink["2411.18639","https://arxiv.org/abs/2411.18639"]}]
 
 
@@ -345,8 +345,8 @@ NPInfo["RK\[Pi]\[Mu]"] := Row[{"Becirevic et al.",Hyperlink["2012.09872","https:
 LowScale$default["RK\[Pi]\[Mu]"] := 2 (*GeV*) /.GetParameters[]
 
 
-(* ::Subsubsection::Closed:: *)
-(*R\[Pi]\[Mu]e = \[Pi] -> e\[Nu]/\[Pi]->\[Mu]\[Nu] *)
+(* ::Subsubsection:: *)
+(*R\[Pi]e\[Mu] = \[Pi] -> e\[Nu]/\[Pi]->\[Mu]\[Nu] *)
 
 
 TheoryExpression["R\[Pi]e\[Mu]"] := BrPtol\[Nu]["\[Pi]+",(*u*)1,(*d*)1,(*l*)1]/BrPtol\[Nu]["\[Pi]+",(*u*)1,(*d*)1,(*l*)2]
@@ -367,7 +367,7 @@ LowScale$default["R\[Pi]e\[Mu]"] := 2 (*GeV*) /.GetParameters[]
 
 
 (* ::Subsubsection::Closed:: *)
-(*RK\[Mu]e =K -> \[Mu]\[Nu]/K->e\[Nu] *)
+(*RKe\[Mu] =K -> \[Mu]\[Nu]/K->e\[Nu] *)
 
 
 TheoryExpression["RKe\[Mu]"] := BrPtol\[Nu]["K+",(*u*)1,(*d*)s,(*l*)1]/BrPtol\[Nu]["K+",(*u*)1,(*d*)2,(*l*)2]
