@@ -42,7 +42,7 @@ PackageScope["PhiPPpl\[Nu]CorrRep"]
 (*Private:*)
 
 
-ObservableSectors["ChargedCurrents"] := {"b->u","b->c","s->u"(*,"s/d->u"*)};
+ObservableSectors["ChargedCurrents"] := {"b->u","b->c",(*"s->u",*)"s,d->u"};
 ObservableList["ChargedCurrents"] := ObservableList/@ObservableSectors["ChargedCurrents"]
 
 
@@ -181,7 +181,8 @@ Br\[Tau]toP\[Nu][P_,(*u*)i_,(*d*)j_] := Lifetime[\[Tau]]/(16 \[Pi])DecayConstant
 (*s,d -> u -- TODO*)
 
 
-ObservableList["s,d->u"] = {"R\[Tau]K\[Pi]","R\[Pi]e\[Mu]","RKe\[Mu]",
+ObservableList["s,d->u"] = {"K->\[Mu]\[Nu]",
+							"R\[Tau]K\[Pi]","R\[Pi]e\[Mu]","RKe\[Mu]",
                             "RK\[Pi]\[Mu]"(*,"r\[Tau]K\[Mu]",
                             "Kl3stuff"*)}
 
@@ -191,7 +192,7 @@ ObservableList["s,d->u"] = {"R\[Tau]K\[Pi]","R\[Pi]e\[Mu]","RKe\[Mu]",
 
 
 (* ::Subsubsection::Closed:: *)
-(*\[Pi] -> e\[Nu]  - TO CHECK if experiment makes sense*)
+(*\[Pi] -> e\[Nu]  - TO CHECK if experiment makes sense; fix Ref*)
 
 
 TheoryExpression["\[Pi]->e\[Nu]"] := BrPtol\[Nu]["\[Pi]+",(*u*)1,(*d*)1,(*l*)1]
@@ -227,7 +228,7 @@ ExpInfo["\[Pi]->\[Mu]\[Nu]"] := Row[{"PDG", Ref["PDGK"]}]
 
 (* To add QED corrections *)
 SMPrediction$default["\[Pi]->\[Mu]\[Nu]"] := (1+\[Delta]rad["\[Pi]->\[Mu]\[Nu]"]) Lifetime["\[Pi]+"] Param["GF"]^2/(8\[Pi]) DecayConstant["\[Pi]+"]^2 Mass["\[Pi]+"] Mass["\[Mu]"]^2 (1-Mass["\[Mu]"]^2/Mass["\[Pi]+"]^2)^2 Abs[Vckm[1,1]]^2 /.SubstituteSM /.GetParameters[Errors->True]
-SMInfo["\[Pi]->\[Mu]\[Nu]"] := Row[{"Rosner et al. ", Hyperlink["1509.02220","https://arxiv.org/abs/1509.02220"]}]
+SMInfo["\[Pi]->\[Mu]\[Nu]"] := Row[{"Di Carlo et. al ", Hyperlink["1310.7922","https://arxiv.org/abs/1904.08731"]}]
 
 
 NPInfo["\[Pi]->\[Mu]\[Nu]"] := Row[{"Becirevic et al.",Hyperlink["2012.09872","https://arxiv.org/abs/2012.09872"]}]
@@ -236,8 +237,8 @@ NPInfo["\[Pi]->\[Mu]\[Nu]"] := Row[{"Becirevic et al.",Hyperlink["2012.09872","h
 LowScale$default["\[Pi]->\[Mu]\[Nu]"] := 2 (*GeV*) /.GetParameters[]
 
 
-(* ::Subsubsection::Closed:: *)
-(*K -> e\[Nu]  - TO CHECK if experiment makes sense*)
+(* ::Subsubsection:: *)
+(*K -> e\[Nu]  - TO CHECK if experiment makes sense; fix Ref*)
 
 
 TheoryExpression["K->e\[Nu]"] := BrPtol\[Nu]["K+",(*u*)1,(*d*)2,(*l*)1]
@@ -272,7 +273,7 @@ ExpInfo["K->\[Mu]\[Nu]"] := Row[{"PDG", Ref["PDGK"]}]
 
 (* To add QED corrections *)
 SMPrediction$default["K->\[Mu]\[Nu]"] := (1+\[Delta]rad["K->\[Mu]\[Nu]"]) Lifetime["K+"] Param["GF"]^2/(8\[Pi]) DecayConstant["K+"]^2 Mass["K+"] Mass["\[Mu]"]^2 (1-Mass["\[Mu]"]^2/Mass["K+"]^2)^2 Abs[Vckm[1,2]]^2 /.SubstituteSM /.GetParameters[Errors->True]
-SMInfo["K->\[Mu]\[Nu]"] := Row[{"Rosner et al. ", Hyperlink["1509.02220","https://arxiv.org/abs/1509.02220"]}]
+SMInfo["K->\[Mu]\[Nu]"] := Row[{"Di Carlo et. al ", Hyperlink["1310.7922","https://arxiv.org/abs/1904.08731"]}]
 
 
 NPInfo["K->\[Mu]\[Nu]"] := Row[{"Becirevic et al.",Hyperlink["2012.09872","https://arxiv.org/abs/2012.09872"]}]
@@ -323,7 +324,7 @@ NPInfo["\[Tau]->K\[Nu]"] := Row[{"Becirevic et al.",Hyperlink["2012.09872","http
 LowScale$default["\[Tau]->K\[Nu]"] := 2 (*GeV*) /.GetParameters[]
 
 
-(* ::Subsubsection::Closed:: *)
+(* ::Subsubsection:: *)
 (*RK\[Pi]\[Mu] = K -> \[Mu]\[Nu]/\[Pi]->\[Mu]\[Nu]*)
 
 
@@ -407,7 +408,7 @@ NPInfo["R\[Tau]K\[Pi]"] := Row[{"Becirevic et al.",Hyperlink["2012.09872","https
 LowScale$default["R\[Tau]K\[Pi]"] := 2 (*GeV*) /.GetParameters[]
 
 
-(* ::Subsubsection:: *)
+(* ::Subsubsection::Closed:: *)
 (*R\[Tau]K\[Mu] =\[Tau] -> K\[Nu]/K->\[Mu]\[Nu] *)
 
 
@@ -428,7 +429,7 @@ NPInfo["R\[Tau]K\[Mu]"] := Row[{"Becirevic et al.",Hyperlink["2012.09872","https
 LowScale$default["R\[Tau]K\[Mu]"] := 2 (*GeV*) /.GetParameters[]
 
 
-(* ::Subsubsection:: *)
+(* ::Subsubsection::Closed:: *)
 (*R\[Tau]K\[Mu] =\[Tau] -> \[Pi]\[Nu]/\[Pi]->\[Mu]\[Nu] *)
 
 
@@ -1204,7 +1205,7 @@ SMPrediction$default["B->Dl\[Nu]_iso"] := TheoryExpression["B->Dl\[Nu]_iso"]/.a_
 ExpInfo["B->Dl\[Nu]_iso"] := "Isospin average of B0->D+ and B-->D0, from HFLAV (insert link)"
 
 
-(* ::Section:: *)
+(* ::Section::Closed:: *)
 (*b -> u (Luighi, to be substituted by Olcyr's implementation)*)
 
 
@@ -1246,7 +1247,7 @@ SMPrediction$default["B0->\[Pi]-l\[Nu]_high"] := TheoryExpression["B0->\[Pi]-l\[
 (*s -> u *)
 
 
-ObservableList["s->u"] = {(*"K+->\[Pi]0\[Mu]\[Nu]", "KL->\[Pi]-\[Mu]\[Nu]",*) "K+->\[Mu]\[Nu]", "K+->e\[Nu]"};
+ObservableList["s->u"] = {(*"K+->\[Pi]0\[Mu]\[Nu]", "KL->\[Pi]-\[Mu]\[Nu]",*) (*"K+->\[Mu]\[Nu]", "K+->e\[Nu]"*)};
 
 
 (* ::Subsection:: *)
