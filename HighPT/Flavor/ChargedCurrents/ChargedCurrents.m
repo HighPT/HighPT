@@ -182,8 +182,8 @@ Br\[Tau]toP\[Nu][P_,(*u*)i_,(*d*)j_] := Lifetime[\[Tau]]/(16 \[Pi])DecayConstant
 
 
 ObservableList["s,d->u"] = {"K->\[Mu]\[Nu]",
-							"R\[Tau]K\[Pi]","R\[Pi]e\[Mu]","RKe\[Mu]",
-                            "RK\[Pi]\[Mu]"(*,"r\[Tau]K\[Mu]",
+							"R\[Pi]e\[Mu]","RKe\[Mu]","R\[Tau]K\[Mu]","R\[Tau]\[Pi]\[Mu]",
+                            "RK\[Pi]\[Mu]"(*,
                             "Kl3stuff"*)}
 
 
@@ -324,7 +324,7 @@ NPInfo["\[Tau]->K\[Nu]"] := Row[{"Becirevic et al.",Hyperlink["2012.09872","http
 LowScale$default["\[Tau]->K\[Nu]"] := 2 (*GeV*) /.GetParameters[]
 
 
-(* ::Subsubsection:: *)
+(* ::Subsubsection::Closed:: *)
 (*RK\[Pi]\[Mu] = K -> \[Mu]\[Nu]/\[Pi]->\[Mu]\[Nu]*)
 
 
@@ -387,7 +387,7 @@ NPInfo["RKe\[Mu]"] := Row[{"Becirevic et al.",Hyperlink["2012.09872","https://ar
 LowScale$default["RKe\[Mu]"] := 2 (*GeV*) /.GetParameters[]
 
 
-(* ::Subsubsection::Closed:: *)
+(* ::Subsubsection:: *)
 (*R\[Tau]K\[Pi] = \[Tau] -> K\[Nu] /\[Tau]->\[Pi]\[Nu] *)
 
 
@@ -408,7 +408,7 @@ NPInfo["R\[Tau]K\[Pi]"] := Row[{"Becirevic et al.",Hyperlink["2012.09872","https
 LowScale$default["R\[Tau]K\[Pi]"] := 2 (*GeV*) /.GetParameters[]
 
 
-(* ::Subsubsection::Closed:: *)
+(* ::Subsubsection:: *)
 (*R\[Tau]K\[Mu] =\[Tau] -> K\[Nu]/K->\[Mu]\[Nu] *)
 
 
@@ -419,7 +419,7 @@ ExpValue$default["R\[Tau]K\[Mu]"] := ExpValue$default["\[Tau]->K\[Nu]"]/ExpValue
 ExpInfo["R\[Tau]K\[Mu]"] := Row[{"PDG", Ref["PDGK"]}]
 
 
-SMPrediction$default["R\[Tau]K\[Mu]"] :=  (1+\[Delta]rad["R\[Tau]K\[Mu]"]) Mass["\[Tau]"]^3/(2 Mass["\[Mu]"]^2 Mass["K+"]) (1-Mass["K+"]^2/Mass["\[Tau]"]^2)^2/ (1-Mass["\[Mu]"]^2/Mass["K+"]^2)^2
+SMPrediction$default["R\[Tau]K\[Mu]"] :=  (1+\[Delta]rad["R\[Tau]K\[Mu]"]) Mass["\[Tau]"]^3/(2 Mass["\[Mu]"]^2 Mass["K+"]) (1-Mass["K+"]^2/Mass["\[Tau]"]^2)^2/ (1-Mass["\[Mu]"]^2/Mass["K+"]^2)^2/.GetParameters[Errors->True]
 SMInfo["R\[Tau]K\[Mu]"] := Row[{"Arroyo et al.",Hyperlink["2112.01859","https://arxiv.org/abs/2112.01859"]}]
 
 
@@ -429,7 +429,7 @@ NPInfo["R\[Tau]K\[Mu]"] := Row[{"Becirevic et al.",Hyperlink["2012.09872","https
 LowScale$default["R\[Tau]K\[Mu]"] := 2 (*GeV*) /.GetParameters[]
 
 
-(* ::Subsubsection::Closed:: *)
+(* ::Subsubsection:: *)
 (*R\[Tau]K\[Mu] =\[Tau] -> \[Pi]\[Nu]/\[Pi]->\[Mu]\[Nu] *)
 
 
@@ -440,7 +440,7 @@ ExpValue$default["R\[Tau]\[Pi]\[Mu]"] := ExpValue$default["\[Tau]->\[Pi]\[Nu]"]/
 ExpInfo["R\[Tau]\[Pi]\[Mu]"] := Row[{"PDG", Ref["PDGK"]}]
 
 
-SMPrediction$default["R\[Tau]\[Pi]\[Mu]"] :=  (1+\[Delta]rad["R\[Tau]\[Pi]\[Mu]"]) Mass["\[Tau]"]^3/(2 Mass["\[Mu]"]^2 Mass["\[Pi]+"]) (1-Mass["\[Pi]+"]^2/Mass["\[Tau]"]^2)^2/ (1-Mass["\[Mu]"]^2/Mass["\[Pi]+"]^2)^2
+SMPrediction$default["R\[Tau]\[Pi]\[Mu]"] :=  (1+\[Delta]rad["R\[Tau]\[Pi]\[Mu]"]) Mass["\[Tau]"]^3/(2 Mass["\[Mu]"]^2 Mass["\[Pi]+"]) (1-Mass["\[Pi]+"]^2/Mass["\[Tau]"]^2)^2/ (1-Mass["\[Mu]"]^2/Mass["\[Pi]+"]^2)^2/.GetParameters[Errors->True]
 SMInfo["R\[Tau]\[Pi]\[Mu]"] := Row[{"Arroyo et al.",Hyperlink["2112.01859","https://arxiv.org/abs/2112.01859"]}]
 
 
@@ -993,7 +993,7 @@ NPInfo["B0->D+\[Tau]\[Nu]"] := Row[{"Becirevic et al."},Hyperlink["2012.09872","
 LowScale$default["B0->D+\[Tau]\[Nu]"] := Mass["b"]/.GetParameters[]
 
 
-(* ::Subsubsection::Closed:: *)
+(* ::Subsubsection:: *)
 (*RBD\[Mu]e = B (B->D\[Mu]\[Nu])/B(B->De\[Nu])*)
 
 
