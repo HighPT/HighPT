@@ -42,7 +42,7 @@ PackageScope["PhiPPpl\[Nu]CorrRep"]
 (*Private:*)
 
 
-ObservableSectors["ChargedCurrents"] := {"b->u","b->c",(*"s->u",*)"s,d->u"};
+ObservableSectors["ChargedCurrents"] := {"b->u","b->c","c->s","c->d",(*"s->u",*)"s,d->u"};
 ObservableList["ChargedCurrents"] := ObservableList/@ObservableSectors["ChargedCurrents"]
 
 
@@ -237,7 +237,7 @@ NPInfo["\[Pi]->\[Mu]\[Nu]"] := Row[{"Becirevic et al.",Hyperlink["2012.09872","h
 LowScale$default["\[Pi]->\[Mu]\[Nu]"] := 2 (*GeV*) /.GetParameters[]
 
 
-(* ::Subsubsection:: *)
+(* ::Subsubsection::Closed:: *)
 (*K -> e\[Nu]  - TO CHECK if experiment makes sense; fix Ref*)
 
 
@@ -387,7 +387,7 @@ NPInfo["RKe\[Mu]"] := Row[{"Becirevic et al.",Hyperlink["2012.09872","https://ar
 LowScale$default["RKe\[Mu]"] := 2 (*GeV*) /.GetParameters[]
 
 
-(* ::Subsubsection:: *)
+(* ::Subsubsection::Closed:: *)
 (*R\[Tau]K\[Pi] = \[Tau] -> K\[Nu] /\[Tau]->\[Pi]\[Nu] *)
 
 
@@ -408,7 +408,7 @@ NPInfo["R\[Tau]K\[Pi]"] := Row[{"Becirevic et al.",Hyperlink["2012.09872","https
 LowScale$default["R\[Tau]K\[Pi]"] := 2 (*GeV*) /.GetParameters[]
 
 
-(* ::Subsubsection:: *)
+(* ::Subsubsection::Closed:: *)
 (*R\[Tau]K\[Mu] =\[Tau] -> K\[Nu]/K->\[Mu]\[Nu] *)
 
 
@@ -429,7 +429,7 @@ NPInfo["R\[Tau]K\[Mu]"] := Row[{"Becirevic et al.",Hyperlink["2012.09872","https
 LowScale$default["R\[Tau]K\[Mu]"] := 2 (*GeV*) /.GetParameters[]
 
 
-(* ::Subsubsection:: *)
+(* ::Subsubsection::Closed:: *)
 (*R\[Tau]K\[Mu] =\[Tau] -> \[Pi]\[Nu]/\[Pi]->\[Mu]\[Nu] *)
 
 
@@ -714,7 +714,7 @@ NPInfo["RDse\[Tau]"] := Row[{"Becirevic et al.",Hyperlink["2012.09872","https://
 LowScale$default["RDse\[Tau]"] := 2 (*GeV*) 
 
 
-(* ::Subsubsection::Closed:: *)
+(* ::Subsubsection:: *)
 (*RDs\[Mu]\[Tau] = Ds-> \[Mu]\[Nu]/Ds->\[Tau]\[Nu] *)
 
 
