@@ -50,7 +50,7 @@ ObservableList["ChargedCurrents"] := ObservableList/@ObservableSectors["ChargedC
 (*Inputs *)
 
 
-(* ::Subsection:: *)
+(* ::Subsection::Closed:: *)
 (*Definitions*)
 
 
@@ -63,7 +63,7 @@ mu = {Mass["u"],Mass["c"]};
 md = {Mass["d"],Mass["s"],Mass["b"]};
 
 
-(* ::Subsection:: *)
+(* ::Subsection::Closed:: *)
 (*Higher-order corrections -- to do semileptonic*)
 
 
@@ -163,7 +163,7 @@ mean\[CapitalGamma]obs[proc_String] := Sum[Re[c1*c2\[Conjugate]]*Phi[proc,c1,c2]
 (* Ratio of decay widths: todo *)
 
 
-(* ::Subsection::Closed:: *)
+(* ::Subsection:: *)
 (*Leptonic decay expressions*)
 
 
@@ -282,11 +282,11 @@ NPInfo["K->\[Mu]\[Nu]"] := Row[{"Becirevic et al.",Hyperlink["2012.09872","https
 LowScale$default["K->\[Mu]\[Nu]"] := 2 (*GeV*) /.GetParameters[]
 
 
-(* ::Subsubsection:: *)
+(* ::Subsubsection::Closed:: *)
 (*\[Tau] -> \[Pi]\[Nu]*)
 
 
-TheoryExpression["\[Tau]->\[Pi]\[Nu]"] := Br\[Tau]toP\[Nu]["\[Pi]+",(*u*)1,(*d*)1,(*l*)3]
+TheoryExpression["\[Tau]->\[Pi]\[Nu]"] := Br\[Tau]toP\[Nu]["\[Pi]+",(*u*)1,(*d*)1]
 
 
 ExpValue$default["\[Tau]->\[Pi]\[Nu]"] := Around[0.1163,0.0012]10^-2
@@ -303,11 +303,11 @@ NPInfo["\[Tau]->\[Pi]\[Nu]"] := Row[{"Becirevic et al.",Hyperlink["2012.09872","
 LowScale$default["\[Tau]->\[Pi]\[Nu]"] := 2 (*GeV*) /.GetParameters[]
 
 
-(* ::Subsubsection:: *)
+(* ::Subsubsection::Closed:: *)
 (*\[Tau] -> K\[Nu]  *)
 
 
-TheoryExpression["\[Tau]->K\[Nu]"] := Br\[Tau]toP\[Nu]["K+",(*u*)1,(*d*)2,(*l*)3]
+TheoryExpression["\[Tau]->K\[Nu]"] := Br\[Tau]toP\[Nu]["K+",(*u*)1,(*d*)2]
 
 
 ExpValue$default["\[Tau]->K\[Nu]"] := Around[0.685,0.023]10^-2
@@ -345,7 +345,7 @@ NPInfo["RK\[Pi]\[Mu]"] := Row[{"Becirevic et al.",Hyperlink["2012.09872","https:
 LowScale$default["RK\[Pi]\[Mu]"] := 2 (*GeV*) /.GetParameters[]
 
 
-(* ::Subsubsection:: *)
+(* ::Subsubsection::Closed:: *)
 (*R\[Pi]e\[Mu] = \[Pi] -> e\[Nu]/\[Pi]->\[Mu]\[Nu] *)
 
 
@@ -391,7 +391,7 @@ LowScale$default["RKe\[Mu]"] := 2 (*GeV*) /.GetParameters[]
 (*R\[Tau]K\[Pi] = \[Tau] -> K\[Nu] /\[Tau]->\[Pi]\[Nu] *)
 
 
-TheoryExpression["R\[Tau]K\[Pi]"] := Br\[Tau]toP\[Nu]["K+",(*u*)1,(*d*)2,(*l*)3]/Br\[Tau]toP\[Nu]["\[Pi]+",(*u*)1,(*d*)1,(*l*)3]
+TheoryExpression["R\[Tau]K\[Pi]"] := Br\[Tau]toP\[Nu]["K+",(*u*)1,(*d*)2]/Br\[Tau]toP\[Nu]["\[Pi]+",(*u*)1,(*d*)1]
 
 
 ExpValue$default["R\[Tau]K\[Pi]"] := Around[0.0644,0.0009]10^-2
@@ -412,7 +412,7 @@ LowScale$default["R\[Tau]K\[Pi]"] := 2 (*GeV*) /.GetParameters[]
 (*R\[Tau]K\[Mu] =\[Tau] -> K\[Nu]/K->\[Mu]\[Nu] *)
 
 
-TheoryExpression["R\[Tau]K\[Mu]"] := Br\[Tau]toP\[Nu]["K+",(*u*)1,(*d*)2,(*l*)3]/BrPtol\[Nu]["K+",(*u*)1,(*d*)2,(*l*)2]
+TheoryExpression["R\[Tau]K\[Mu]"] := Br\[Tau]toP\[Nu]["K+",(*u*)1,(*d*)2]/BrPtol\[Nu]["K+",(*u*)1,(*d*)2,(*l*)2]
 
 
 ExpValue$default["R\[Tau]K\[Mu]"] := ExpValue$default["\[Tau]->K\[Nu]"]/ExpValue$default["K->\[Mu]\[Nu]"]
@@ -433,7 +433,7 @@ LowScale$default["R\[Tau]K\[Mu]"] := 2 (*GeV*) /.GetParameters[]
 (*R\[Tau]K\[Mu] =\[Tau] -> \[Pi]\[Nu]/\[Pi]->\[Mu]\[Nu] *)
 
 
-TheoryExpression["R\[Tau]\[Pi]\[Mu]"] := Br\[Tau]toP\[Nu]["\[Pi]+",(*u*)1,(*d*)1,(*l*)3]/BrPtol\[Nu]["\[Pi]+",(*u*)1,(*d*)1,(*l*)2]
+TheoryExpression["R\[Tau]\[Pi]\[Mu]"] := Br\[Tau]toP\[Nu]["\[Pi]+",(*u*)1,(*d*)1]/BrPtol\[Nu]["\[Pi]+",(*u*)1,(*d*)1,(*l*)2]
 
 
 ExpValue$default["R\[Tau]\[Pi]\[Mu]"] := ExpValue$default["\[Tau]->\[Pi]\[Nu]"]/ExpValue$default["\[Pi]->\[Mu]\[Nu]"]
